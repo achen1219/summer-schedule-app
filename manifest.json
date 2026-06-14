@@ -1,0 +1,14 @@
+{
+  "name": "My Summer Day",
+  "short_name": "My Day",
+  "description": "A friendly daily schedule with alarms and reminders.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF8E7",
+  "theme_color": "#4ECDC4",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
