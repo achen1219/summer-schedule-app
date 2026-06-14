@@ -68,7 +68,7 @@ const Calendar = {
         'SUMMARY:' + escapeICS(g.emoji + ' ' + g.label),
         'BEGIN:VALARM',
         'ACTION:DISPLAY',
-        'DESCRIPTION:' + escapeICS('Time for ' + g.label + '!'),
+        'DESCRIPTION:' + escapeICS('該做「' + g.label + '」了！'),
         'TRIGGER:PT0M',
         'END:VALARM',
         'END:VEVENT'
@@ -82,12 +82,12 @@ const Calendar = {
   export() {
     const ics = this.buildICS();
     const profile = Storage.getProfile();
-    const namePart = (profile.name || 'my').replace(/[^a-z0-9]/gi, '') || 'my';
+    const namePart = (profile.name || '我').replace(/[^\p{L}\p{N}]/gu, '') || '我';
     const dataUri = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
 
     const a = document.createElement('a');
     a.href = dataUri;
-    a.download = namePart + '-schedule.ics';
+    a.download = namePart + '的時間表.ics';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);

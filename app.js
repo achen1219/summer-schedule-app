@@ -20,11 +20,11 @@ function getContrastColor(hex) {
 
 function formatCountdown(nowHHMM, targetHHMM) {
   const diff = minutesSince(nowHHMM, targetHHMM);
-  if (diff <= 0) return 'now';
-  if (diff < 60) return 'in ' + diff + ' min';
+  if (diff <= 0) return '現在';
+  if (diff < 60) return diff + ' 分鐘後';
   const h = Math.floor(diff / 60);
   const m = diff % 60;
-  return 'in ' + h + 'h' + (m ? ' ' + m + 'm' : '');
+  return h + ' 小時' + (m ? ' ' + m + ' 分鐘' : '') + '後';
 }
 
 const App = {
@@ -138,7 +138,7 @@ const App = {
     document.getElementById('setup-done').addEventListener('click', () => {
       const name = document.getElementById('setup-name').value.trim();
       if (!name) {
-        alert('Please type your name first!');
+        alert('請先輸入你的名字！');
         return;
       }
       Storage.setProfile({ name, avatar: this.setupAvatar, color: this.setupColor });
@@ -162,7 +162,7 @@ const App = {
     document.getElementById('btn-save-settings').addEventListener('click', () => {
       const name = document.getElementById('settings-name').value.trim();
       if (!name) {
-        alert('Please type your name first!');
+        alert('請先輸入你的名字！');
         return;
       }
       Storage.setProfile({ name, avatar: this.settingsAvatar, color: this.settingsColor });
@@ -172,7 +172,7 @@ const App = {
     });
 
     document.getElementById('btn-reset-profile').addEventListener('click', () => {
-      if (confirm('This will erase your name, schedule, and settings on this device. Are you sure?')) {
+      if (confirm('這會清除這台裝置上的名字、時間表和設定。你確定嗎？')) {
         Storage.reset();
         location.reload();
       }
@@ -195,16 +195,16 @@ const App = {
     const el = document.getElementById('notification-status');
     const btn = document.getElementById('btn-enable-notifications');
     if (status === 'granted') {
-      el.textContent = '✅ Alerts are turned on.';
+      el.textContent = '✅ 提醒已經開啟。';
       btn.classList.add('hidden');
     } else if (status === 'denied') {
-      el.textContent = '🔇 Alerts are blocked. You can turn them on in your browser settings.';
+      el.textContent = '🔇 提醒被封鎖了，你可以到瀏覽器設定中開啟它。';
       btn.classList.add('hidden');
     } else if (status === 'unsupported') {
       el.textContent = '';
       btn.classList.add('hidden');
     } else {
-      el.textContent = "Turn these on so you still get a pop-up if this app is in the background.";
+      el.textContent = "開啟這個功能，這樣即使 App 在背景執行，也能跳出提醒。";
       btn.classList.remove('hidden');
     }
   },
@@ -222,7 +222,7 @@ const App = {
     const nowHHMM = getTimeHHMM(now);
 
     document.getElementById('clock-time').textContent = formatTime12(nowHHMM);
-    document.getElementById('clock-date').textContent = now.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+    document.getElementById('clock-date').textContent = now.toLocaleDateString('zh-TW', { weekday: 'long', month: 'long', day: 'numeric' });
 
     const schedule = Storage.getScheduleForToday();
     const status = getScheduleStatus(schedule, nowHHMM);
@@ -232,10 +232,10 @@ const App = {
     if (current) {
       document.getElementById('now-emoji').textContent = current.emoji;
       document.getElementById('now-label').textContent = current.label;
-      document.getElementById('now-time').textContent = 'Since ' + formatTime12(current.time);
+      document.getElementById('now-time').textContent = formatTime12(current.time) + ' 開始';
     } else {
       document.getElementById('now-emoji').textContent = '🌅';
-      document.getElementById('now-label').textContent = 'Nothing yet — enjoy the morning!';
+      document.getElementById('now-label').textContent = '還沒開始，先享受早晨時光吧！';
       document.getElementById('now-time').textContent = '';
     }
 
@@ -257,9 +257,9 @@ const App = {
     if (total === 0) {
       progressText.textContent = '';
     } else if (completedCount === total) {
-      progressText.textContent = '🎉 Everything done for today! Awesome job, ' + profile.name + '!';
+      progressText.textContent = '🎉 今天的事情都完成了！' + profile.name + ' 太棒了！';
     } else {
-      progressText.textContent = completedCount + ' of ' + total + ' done today';
+      progressText.textContent = '今天完成了 ' + completedCount + ' / ' + total + ' 項';
     }
 
     const timeline = document.getElementById('timeline');
@@ -267,7 +267,7 @@ const App = {
     if (schedule.length === 0) {
       const empty = document.createElement('p');
       empty.className = 'empty-state';
-      empty.textContent = 'Nothing planned for today yet. Tap 🗓️ to build your schedule!';
+      empty.textContent = '今天還沒有安排活動。點選 🗓️ 來建立你的時間表吧！';
       timeline.appendChild(empty);
       return;
     }
@@ -309,7 +309,7 @@ const App = {
       if (!isComplete && current && activity.id === current.id) {
         const badge = document.createElement('div');
         badge.className = 'timeline-badge';
-        badge.textContent = 'NOW';
+        badge.textContent = '現在';
         item.appendChild(badge);
       }
 

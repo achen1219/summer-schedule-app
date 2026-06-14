@@ -1,7 +1,7 @@
 {
-  "name": "My Summer Day",
-  "short_name": "My Day",
-  "description": "A friendly daily schedule with alarms and reminders.",
+  "name": "我的暑假時間表",
+  "short_name": "我的一天",
+  "description": "貼心的每日時間表，附帶鬧鈴與提醒功能。",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

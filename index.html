@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>My Summer Day</title>
+<title>我的暑假時間表</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#4ECDC4">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -15,19 +15,19 @@
   <!-- SETUP SCREEN -->
   <section id="screen-setup" class="screen">
     <div class="setup-card">
-      <h1>🌞 My Summer Day</h1>
-      <p class="subtitle">Let's set up your schedule!</p>
+      <h1>🌞 我的暑假時間表</h1>
+      <p class="subtitle">一起來安排你的時間表吧！</p>
 
-      <label class="field-label" for="setup-name">What's your name?</label>
-      <input id="setup-name" type="text" maxlength="20" placeholder="Type your name" autocomplete="off">
+      <label class="field-label" for="setup-name">你叫什麼名字？</label>
+      <input id="setup-name" type="text" maxlength="20" placeholder="輸入你的名字" autocomplete="off">
 
-      <p class="field-label">Pick your avatar</p>
+      <p class="field-label">選擇你的頭像</p>
       <div id="avatar-grid" class="emoji-grid"></div>
 
-      <p class="field-label">Pick your color</p>
+      <p class="field-label">選擇你的顏色</p>
       <div id="color-grid" class="color-grid"></div>
 
-      <button id="setup-done" class="btn btn-primary btn-large">Let's Go! 🚀</button>
+      <button id="setup-done" class="btn btn-primary btn-large">出發！🚀</button>
     </div>
   </section>
 
@@ -39,8 +39,8 @@
         <span id="today-name" class="profile-name"></span>
       </div>
       <div class="top-actions">
-        <button id="btn-open-editor" class="icon-btn" title="Edit my schedule">🗓️</button>
-        <button id="btn-open-settings" class="icon-btn" title="Settings">⚙️</button>
+        <button id="btn-open-editor" class="icon-btn" title="編輯我的時間表">🗓️</button>
+        <button id="btn-open-settings" class="icon-btn" title="設定">⚙️</button>
       </div>
     </header>
 
@@ -51,7 +51,7 @@
       </div>
 
       <div class="now-card" id="now-card">
-        <p class="card-label">RIGHT NOW</p>
+        <p class="card-label">現在進行中</p>
         <div class="now-main">
           <span id="now-emoji" class="now-emoji">⏳</span>
           <div>
@@ -62,7 +62,7 @@
       </div>
 
       <div class="next-card" id="next-card">
-        <p class="card-label">UP NEXT</p>
+        <p class="card-label">接下來</p>
         <div class="next-main">
           <span id="next-emoji" class="next-emoji">⏳</span>
           <div>
@@ -77,8 +77,8 @@
         <p id="progress-text" class="progress-text"></p>
       </div>
 
-      <h2 class="section-title">Today's Plan</h2>
-      <p class="hint-text">Tap an activity when you finish it!</p>
+      <h2 class="section-title">今天的計畫</h2>
+      <p class="hint-text">完成活動後，點一下打勾喔！</p>
       <div id="timeline" class="timeline"></div>
     </div>
   </section>
@@ -86,63 +86,63 @@
   <!-- EDITOR SCREEN -->
   <section id="screen-editor" class="screen">
     <header class="top-bar">
-      <button id="editor-back" class="icon-btn" title="Back">⬅️</button>
-      <h1 class="screen-title">My Schedule</h1>
+      <button id="editor-back" class="icon-btn" title="返回">⬅️</button>
+      <h1 class="screen-title">我的時間表</h1>
       <div class="spacer"></div>
     </header>
 
     <div class="day-tabs" id="day-tabs"></div>
 
     <p id="editor-day-note" class="editor-note"></p>
-    <button id="btn-customize-day" class="btn btn-secondary hidden">Customize this day</button>
-    <button id="btn-use-everyday" class="btn btn-secondary hidden">Use Everyday Schedule</button>
+    <button id="btn-customize-day" class="btn btn-secondary hidden">自訂這一天</button>
+    <button id="btn-use-everyday" class="btn btn-secondary hidden">使用每天的時間表</button>
 
     <div id="editor-list" class="editor-list"></div>
 
-    <button id="btn-add-activity" class="btn btn-primary btn-large">+ Add Activity</button>
+    <button id="btn-add-activity" class="btn btn-primary btn-large">+ 新增活動</button>
   </section>
 
   <!-- SETTINGS SCREEN -->
   <section id="screen-settings" class="screen">
     <header class="top-bar">
-      <button id="settings-back" class="icon-btn" title="Back">⬅️</button>
-      <h1 class="screen-title">Settings</h1>
+      <button id="settings-back" class="icon-btn" title="返回">⬅️</button>
+      <h1 class="screen-title">設定</h1>
       <div class="spacer"></div>
     </header>
 
     <div class="settings-content">
       <div class="settings-group">
-        <p class="field-label">Your name</p>
+        <p class="field-label">你的名字</p>
         <input id="settings-name" type="text" maxlength="20">
       </div>
 
-      <p class="field-label">Your avatar</p>
+      <p class="field-label">你的頭像</p>
       <div id="settings-avatar-grid" class="emoji-grid"></div>
 
-      <p class="field-label">Your color</p>
+      <p class="field-label">你的顏色</p>
       <div id="settings-color-grid" class="color-grid"></div>
 
       <div class="settings-group">
-        <p class="field-label">Alarm sound</p>
-        <button id="btn-test-sound" class="btn btn-secondary">🔊 Test Sound</button>
+        <p class="field-label">鬧鈴聲音</p>
+        <button id="btn-test-sound" class="btn btn-secondary">🔊 測試聲音</button>
       </div>
 
       <div class="settings-group">
-        <p class="field-label">Notifications</p>
-        <button id="btn-enable-notifications" class="btn btn-secondary">🔔 Enable Alerts</button>
+        <p class="field-label">通知</p>
+        <button id="btn-enable-notifications" class="btn btn-secondary">🔔 開啟提醒</button>
         <p id="notification-status" class="hint-text"></p>
-        <p class="hint-text">Tip: For the best results, add this app to your Home Screen and keep it open in the background so alarms can pop up all day.</p>
+        <p class="hint-text">小提示：把這個 App 加到主畫面，並讓它在背景保持開啟，這樣鬧鈴才能整天提醒你喔！</p>
       </div>
 
       <div class="settings-group">
-        <p class="field-label">Phone Calendar</p>
-        <button id="btn-add-to-calendar" class="btn btn-secondary">📅 Add Schedule to Calendar</button>
-        <p class="hint-text">This downloads a calendar file with your daily plan and alerts already set up. Open it once and choose "Add All" — then your phone's Calendar app will remind you even if this app is closed.</p>
+        <p class="field-label">手機日曆</p>
+        <button id="btn-add-to-calendar" class="btn btn-secondary">📅 把時間表加入日曆</button>
+        <p class="hint-text">這會下載一個檔案，裡面有你每天的計畫和提醒。打開一次並選擇「全部加入」，這樣就算這個 App 關閉了，手機的日曆 App 也會提醒你。</p>
       </div>
 
-      <button id="btn-save-settings" class="btn btn-primary btn-large">Save</button>
+      <button id="btn-save-settings" class="btn btn-primary btn-large">儲存</button>
 
-      <button id="btn-reset-profile" class="btn btn-danger">Reset / Switch Profile</button>
+      <button id="btn-reset-profile" class="btn btn-danger">重設／切換使用者</button>
     </div>
   </section>
 
@@ -151,21 +151,21 @@
 <!-- ACTIVITY MODAL -->
 <div id="activity-modal" class="modal-overlay hidden">
   <div class="modal-card">
-    <h2 id="activity-modal-title">Add Activity</h2>
+    <h2 id="activity-modal-title">新增活動</h2>
 
-    <p class="field-label">Pick an icon</p>
+    <p class="field-label">選擇圖示</p>
     <div id="activity-emoji-grid" class="emoji-grid"></div>
 
-    <p class="field-label">What is it called?</p>
-    <input id="activity-label" type="text" maxlength="30" placeholder="e.g. Reading Time">
+    <p class="field-label">這是什麼活動？</p>
+    <input id="activity-label" type="text" maxlength="30" placeholder="例如：閱讀時間">
 
-    <p class="field-label">What time?</p>
+    <p class="field-label">什麼時候？</p>
     <input id="activity-time" type="time">
 
     <div class="modal-actions">
-      <button id="activity-delete" class="btn btn-danger hidden">Delete</button>
-      <button id="activity-cancel" class="btn btn-secondary">Cancel</button>
-      <button id="activity-save" class="btn btn-primary">Save</button>
+      <button id="activity-delete" class="btn btn-danger hidden">刪除</button>
+      <button id="activity-cancel" class="btn btn-secondary">取消</button>
+      <button id="activity-save" class="btn btn-primary">儲存</button>
     </div>
   </div>
 </div>
@@ -174,10 +174,10 @@
 <div id="alarm-overlay" class="alarm-overlay hidden">
   <div class="alarm-card">
     <div id="alarm-emoji" class="alarm-emoji">⏰</div>
-    <p class="alarm-title">It's time for</p>
+    <p class="alarm-title">現在該做：</p>
     <h2 id="alarm-label" class="alarm-label"></h2>
     <p id="alarm-time" class="alarm-time"></p>
-    <button id="alarm-dismiss" class="btn btn-primary btn-large">Got it! ✅</button>
+    <button id="alarm-dismiss" class="btn btn-primary btn-large">我知道了！✅</button>
   </div>
 </div>
 

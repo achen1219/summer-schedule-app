@@ -67,7 +67,7 @@ const Alarms = {
     if (Notification.permission !== 'granted') return;
     if (!document.hidden) return;
     try {
-      new Notification("Time for " + activity.label + "! " + activity.emoji, {
+      new Notification(activity.emoji + " 該做「" + activity.label + "」了！", {
         body: formatTime12(activity.time),
         tag: 'my-day-' + activity.id
       });

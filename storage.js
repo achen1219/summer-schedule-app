@@ -7,18 +7,18 @@ const COLORS = ['#FF6B6B','#4ECDC4','#FFD93D','#6C5CE7','#00B894','#FF9F43','#FD
 const ACTIVITY_EMOJIS = ['🍳','🥪','🍎','🦷','🛏️','📚','✏️','🎨','🧩','🎮','⚽','🏀','🚴','🏊','🎵','🎸','🧹','🧸','🐶','🌳','☀️','🌙','🛁','🪥','🎒','💻','📺','🍽️','🧘','🥗','🚶','😴'];
 
 const DAY_KEYS = ['sun','mon','tue','wed','thu','fri','sat'];
-const DAY_LABELS = { sun: 'Sunday', mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday', thu: 'Thursday', fri: 'Friday', sat: 'Saturday' };
-const DAY_LABELS_SHORT = { sun: 'Sun', mon: 'Mon', tue: 'Tue', wed: 'Wed', thu: 'Thu', fri: 'Fri', sat: 'Sat' };
+const DAY_LABELS = { sun: '星期日', mon: '星期一', tue: '星期二', wed: '星期三', thu: '星期四', fri: '星期五', sat: '星期六' };
+const DAY_LABELS_SHORT = { sun: '週日', mon: '週一', tue: '週二', wed: '週三', thu: '週四', fri: '週五', sat: '週六' };
 
 const DEFAULT_TEMPLATE = [
-  { id: 'd1', time: '08:00', emoji: '🍳', label: 'Breakfast' },
-  { id: 'd2', time: '09:00', emoji: '📚', label: 'Reading Time' },
-  { id: 'd3', time: '10:30', emoji: '🎨', label: 'Free Play' },
-  { id: 'd4', time: '12:00', emoji: '🍽️', label: 'Lunch' },
-  { id: 'd5', time: '15:00', emoji: '⚽', label: 'Outside Time' },
-  { id: 'd6', time: '18:00', emoji: '🍽️', label: 'Dinner' },
-  { id: 'd7', time: '19:30', emoji: '🛁', label: 'Bath Time' },
-  { id: 'd8', time: '20:00', emoji: '🛏️', label: 'Bedtime' }
+  { id: 'd1', time: '08:00', emoji: '🍳', label: '早餐' },
+  { id: 'd2', time: '09:00', emoji: '📚', label: '閱讀時間' },
+  { id: 'd3', time: '10:30', emoji: '🎨', label: '自由玩耍' },
+  { id: 'd4', time: '12:00', emoji: '🍽️', label: '午餐' },
+  { id: 'd5', time: '15:00', emoji: '⚽', label: '戶外活動' },
+  { id: 'd6', time: '18:00', emoji: '🍽️', label: '晚餐' },
+  { id: 'd7', time: '19:30', emoji: '🛁', label: '洗澡時間' },
+  { id: 'd8', time: '20:00', emoji: '🛏️', label: '睡覺時間' }
 ];
 
 function genId() {
@@ -39,10 +39,10 @@ function formatTime12(hhmm) {
   const parts = hhmm.split(':');
   let h = Number(parts[0]);
   const m = Number(parts[1]);
-  const period = h >= 12 ? 'PM' : 'AM';
+  const period = h >= 12 ? '下午' : '上午';
   let h12 = h % 12;
   if (h12 === 0) h12 = 12;
-  return h12 + ':' + String(m).padStart(2, '0') + ' ' + period;
+  return period + h12 + ':' + String(m).padStart(2, '0');
 }
 
 function sortByTime(list) {

@@ -13,7 +13,7 @@ const Editor = {
     });
 
     document.getElementById('btn-use-everyday').addEventListener('click', () => {
-      if (confirm('Switch back to your Everyday Schedule for this day? Anything special you added just for this day will be lost.')) {
+      if (confirm('要切換回「每天的時間表」嗎？這一天額外新增的內容將會消失。')) {
         Storage.clearOverride(this.currentDay);
         this.render();
       }
@@ -39,7 +39,7 @@ const Editor = {
   renderDayTabs() {
     const container = document.getElementById('day-tabs');
     container.innerHTML = '';
-    container.appendChild(this.makeTab('everyday', 'Everyday'));
+    container.appendChild(this.makeTab('everyday', '每天'));
     DAY_KEYS.forEach(key => {
       container.appendChild(this.makeTab(key, DAY_LABELS_SHORT[key]));
     });
@@ -75,7 +75,7 @@ const Editor = {
     if (this.currentDay === 'everyday') {
       schedule = Storage.getEveryday();
       editable = true;
-      note.textContent = "This is your everyday plan. It repeats every day unless a specific day below is customized.";
+      note.textContent = "這是你每天的計畫，除非你為某一天做了特別安排，否則每天都會重複。";
       customizeBtn.classList.add('hidden');
       useEverydayBtn.classList.add('hidden');
     } else {
@@ -83,13 +83,13 @@ const Editor = {
       if (override) {
         schedule = override;
         editable = true;
-        note.textContent = DAY_LABELS[this.currentDay] + ' has its own special schedule.';
+        note.textContent = DAY_LABELS[this.currentDay] + ' 有自己的特別時間表。';
         customizeBtn.classList.add('hidden');
         useEverydayBtn.classList.remove('hidden');
       } else {
         schedule = Storage.getEveryday();
         editable = false;
-        note.textContent = 'Following your Everyday plan. Tap below to make ' + DAY_LABELS[this.currentDay] + ' different.';
+        note.textContent = '目前跟著「每天的時間表」。點下面的按鈕，讓 ' + DAY_LABELS[this.currentDay] + ' 有不同的安排。';
         customizeBtn.classList.remove('hidden');
         useEverydayBtn.classList.add('hidden');
       }
@@ -101,7 +101,7 @@ const Editor = {
     if (schedule.length === 0) {
       const empty = document.createElement('p');
       empty.className = 'empty-state';
-      empty.textContent = "No activities yet. Tap “+ Add Activity” to start building the day!";
+      empty.textContent = "還沒有任何活動。點選「+ 新增活動」開始安排這一天吧！";
       listEl.appendChild(empty);
       return;
     }
@@ -138,7 +138,7 @@ const Editor = {
       const editBtn = document.createElement('button');
       editBtn.className = 'icon-btn';
       editBtn.textContent = '✏️';
-      editBtn.title = 'Edit';
+      editBtn.title = '編輯';
       editBtn.addEventListener('click', () => this.openActivityModal(activity));
       controls.appendChild(editBtn);
       item.appendChild(controls);
@@ -149,7 +149,7 @@ const Editor = {
 
   openActivityModal(activity) {
     this.editingActivity = activity;
-    document.getElementById('activity-modal-title').textContent = activity ? 'Edit Activity' : 'Add Activity';
+    document.getElementById('activity-modal-title').textContent = activity ? '編輯活動' : '新增活動';
     document.getElementById('activity-label').value = activity ? activity.label : '';
     document.getElementById('activity-time').value = activity ? activity.time : '';
     document.getElementById('activity-delete').classList.toggle('hidden', !activity);
@@ -185,7 +185,7 @@ const Editor = {
     const label = document.getElementById('activity-label').value.trim();
     const time = document.getElementById('activity-time').value;
     if (!label || !time) {
-      alert('Please give it a name and a time.');
+      alert('請輸入名稱和時間。');
       return;
     }
     const activity = { label, time, emoji: this.selectedEmoji };
@@ -202,7 +202,7 @@ const Editor = {
 
   deleteActivity() {
     if (!this.editingActivity) return;
-    if (confirm('Delete "' + this.editingActivity.label + '"?')) {
+    if (confirm('要刪除「' + this.editingActivity.label + '」嗎？')) {
       Storage.deleteActivity(this.currentDay, this.editingActivity.id);
       this.closeActivityModal();
       this.render();
